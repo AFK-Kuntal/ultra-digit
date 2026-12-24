@@ -1,0 +1,239 @@
+html{
+    box-sizing: border-box;
+    font-size: 65%;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+}
+
+body{
+    background-color: white;
+    font-family: "Black Ops One", system-ui;
+}
+
+/* header part */
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+    background-color: #060e23;
+    color: white;
+    padding: 2rem;
+}
+
+.header-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+.header-left-desc > p:first-child{
+    font-size: 3rem;
+}
+
+.header-left-desc>p:nth-child(2){
+    font-size: 1.5rem;
+}
+.header-right {
+    font-size: 2rem;
+    text-decoration: underline;
+}
+.header-right:hover {
+    transform: scale(1.25);
+}
+
+.hero-text {
+    text-align: center;
+    margin: 25px auto;
+}
+.hero-text h1 {
+    font-size: 3rem;
+}
+.hero-text h2 {
+    font-size: 2rem;
+}
+.logo {
+    height: 4rem;
+    background-color: white;
+}
+
+/* main part */
+main {
+    width: 85%;  
+    height: 65vh;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+}
+.left-section,
+.right-section {
+    width: calc(50% - 10px - 1rem);
+    border-radius: 20px; 
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 2rem;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+.top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.1); 
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.top-img {
+    height: 3rem;
+    width: auto;
+}
+.top-content p:nth-child(1) {
+    font-size: 2rem;
+    font-weight: 700;
+}
+.top-content p:nth-child(2) {
+    font-size: 1.5rem;
+}
+
+.middle {
+    height: 70%;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.1);    
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 1rem;
+}
+.middle-first{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+.middle-last{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.middle-first .btn{
+    width: 45%;
+}
+.upload-container {
+    width: 75%;
+    height: 65%;
+    background-color: #dddcdc;
+    border: 2px solid black;
+    border-radius: 10px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.upload-img {
+    height: 20rem;
+}
+
+.btn {
+    font-size: 2rem;
+    border-radius: 6px;
+    padding: 1rem;
+    border: none;
+    cursor: pointer;
+}
+.bottom {
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.1);   
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+.bottom p:nth-child(1) {
+    font-size: 2rem;
+    font-weight: 500;
+}
+.bottom p:nth-child(2) {
+    font-size: 1.5rem;
+    margin-left: 1.5rem;
+}
+
+.right-section {
+
+}
+.right-middle {
+    height: 40%;
+    gap: 0;
+    justify-content: space-between;
+    align-items: center;
+}
+.prediction-score{
+    font-size: 8rem;
+}
+.prediction-text {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+.progression-text {
+    font-size: 2rem;
+    font-weight: 600;
+}
+.progress {
+    width: 70%;
+    height: 12px;
+    background-color: #bcb9b9;
+    border-radius: 10px;
+}
+.progress-bar {
+    height: 100%;
+    width: 50%;
+    background-color: chartreuse;
+    border-radius: inherit;
+}
+.right-bottom .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+.container .progress {
+    width: 60%;
+}
+.container .progress-bar {
+    width: 0;
+    background-color: #808085;
+}
+.zero .progress-bar {
+    width: 50%;
+    background-color: chartreuse;
+}
+.percentage {
+    font-size: 2rem;
+}
+
+/* footer part */
+footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.classify-btn {
+    width: 30%;
+}

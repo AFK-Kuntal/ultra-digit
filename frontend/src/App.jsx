@@ -1,9 +1,35 @@
+import { useState } from "react";
+import logo from "./assets/logo.svg";
+import pencil from "./assets/pencil-svgrepo-com.svg";
+import upload from "./assets/upload-svgrepo-com.svg";
+
+const fileType = ["image/png", "image/jpeg", "image/webp"];
+const Max_Size = 5;
+
 function App() {
+  const [mode, setMode] = useState("upload");
+  const [file, setFile] = useState(null);
+  const [error, setError] = useState("");
+
+  const handleMode = (next) => {
+    if (mode === "next") return;
+    setMode(next);
+  };
+  const chooseFile = (picked) => {
+    console.log(picked[0]);
+    if (!picked || !picked[0]) return;
+    if (!fileType.includes(picked[0].type))
+      return setError("Please Choose between PNG, JPG or Webp image");
+    if (picked[0].size > Max_Size * 1024 * 1024)
+      return setError(`Image size is too large (max->${Max_Size} MB).`);
+    setFile(picked[0]);
+  };
+
   return (
     <div>
       <header>
         <section className="header-left">
-          <img src="./assets/logo.svg" alt="logo-img" className="logo" />
+          <img src={logo} alt="logo-img" className="logo" />
           <div className="header-left-desc">
             <p>Digit Classifier</p>
             <p>HandWritten Digit Classifier</p>
@@ -20,43 +46,56 @@ function App() {
       <main>
         <section className="left-section">
           <div className="top">
-            <img
-              src="Assets/pencil-svgrepo-com.svg"
-              alt="pencil-img"
-              className="top-img"
-            />
+            <img src={pencil} alt="pencil-img" className="top-img" />
             <div className="top-content">
               <p>1.Input</p>
               <p>Upload an image or draw a Digit</p>
             </div>
           </div>
-          <div className="middle">
-            <div className="middle-first">
-              <button className="btn upload-btn">🔍Upload</button>
-              <button className="btn draw-btn">✏️Draw</button>
-            </div>
+
+          <div className="btn-tab">
+            <button
+              className="btn upload-btn"
+              onClick={() => handleMode("upload")}
+            >
+              🔍Upload
+            </button>
+            <button className="btn draw-btn" onClick={() => handleMode("draw")}>
+              ✏️Draw
+            </button>
+          </div>
+
+          <div className="middle" hidden={mode != "upload"}>
             <div className="upload-container">
-              <img
-                src="Assets/upload-svgrepo-com.svg"
-                alt="upload-img"
-                className="upload-img"
+              {/* <img src={upload} alt="upload-img" className="upload-img" /> */}
+              <input
+                id="file-input"
+                type="file"
+                accept={fileType.join(",")}
+                onChange={(e) => {
+                  chooseFile(e.target.files);
+                  e.target.value = "";
+                }}
               />
             </div>
-            <div className="middle-last">
-              <button className="btn clear-btn">✂️Clear</button>
-              <button className="btn random-btn">🔄️Random Sample</button>
-            </div>
           </div>
-          <div className="bottom">
+
+          <div className="btn-tab">
+            <button className="btn clear-btn">✂️Clear</button>
+            <button className="btn random-btn">🔄️Random Sample</button>
+          </div>
+          {/* <div className="bottom">
             <p className="tips">!Tips</p>
             <p>Upload Clear Images For Better Results</p>
-          </div>
+            <button class="btn classify-btn">🤖 Classify Digit</button>
+          </div> */}
+          {/* <button class="btn classify-btn">🤖 Classify Digit</button> */}
         </section>
 
         <section className="right-section">
           <div className=" top right-top">
             <img
-              src="Assets/indicator-svgrepo-com.svg"
+              src="assets/indicator-svgrepo-com.svg"
               alt="pencil-img"
               className="top-img"
             />
@@ -149,6 +188,11 @@ function App() {
           </div>
         </section>
       </main>
+
+      <footer>
+        <button class="btn classify-btn">🤖 Classify Digit</button>
+        <p class="footer-text">Model trained on MNIST Dataset</p>
+      </footer>
     </div>
   );
 }

@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import logo from "./assets/logo.svg";
 import pencil from "./assets/pencil-svgrepo-com.svg";
 import UploadIcon from "./components/icons";
+import DrawCanvas, { canvasToBlob, clearCanvas } from "./components/DrawCanvas";
 
 const fileType = ["image/png", "image/jpeg", "image/webp"];
 const Max_Size = 5;
@@ -11,6 +12,9 @@ function App() {
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [error, setError] = useState("");
+  const [hasInk, setHasInk] = useState(false);
+
+  const canvasRef = useRef(null);
 
   const handleMode = (next) => {
     if (mode === "next") return;
@@ -57,14 +61,20 @@ function App() {
             </div>
           </div>
 
-          <div className="btn-tab">
+          <div className="btn-tab" data-active={mode}>
+            <span className="tabs-indicator" aria-hidden="true" />
             <button
               className="btn upload-btn"
               onClick={() => handleMode("upload")}
+              aria-pressed={mode === "upload"}
             >
               🔍Upload
             </button>
-            <button className="btn draw-btn" onClick={() => handleMode("draw")}>
+            <button
+              className="btn draw-btn"
+              onClick={() => handleMode("draw")}
+              aria-pressed={mode === "draw"}
+            >
               ✏️Draw
             </button>
           </div>
@@ -98,6 +108,25 @@ function App() {
                 </span>
               )}
             </label>
+          </div>
+
+          <div className="middle" hidden={mode !== "draw"}>
+            <div className="canvas-wrap">
+              <DrawCanvas
+                canvasRef={canvasRef}
+                onInk={() => {
+                  setHasInk(true);
+                  setError(null);
+                  // setSampleLabel(null);
+                }}
+              />
+              <span
+                className={`canvas-hint${hasInk ? " is-hidden" : ""}`}
+                aria-hidden="true"
+              >
+                Draw a digit here
+              </span>
+            </div>
           </div>
 
           <div className="btn-tab">

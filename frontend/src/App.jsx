@@ -1,7 +1,7 @@
 import { useState } from "react";
 import logo from "./assets/logo.svg";
 import pencil from "./assets/pencil-svgrepo-com.svg";
-import upload from "./assets/upload-svgrepo-com.svg";
+import UploadIcon from "./components/icons";
 
 const fileType = ["image/png", "image/jpeg", "image/webp"];
 const Max_Size = 5;
@@ -9,20 +9,24 @@ const Max_Size = 5;
 function App() {
   const [mode, setMode] = useState("upload");
   const [file, setFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState("");
   const [error, setError] = useState("");
 
   const handleMode = (next) => {
     if (mode === "next") return;
     setMode(next);
   };
+
   const chooseFile = (picked) => {
     console.log(picked[0]);
+    console.log(picked);
     if (!picked || !picked[0]) return;
     if (!fileType.includes(picked[0].type))
       return setError("Please Choose between PNG, JPG or Webp image");
     if (picked[0].size > Max_Size * 1024 * 1024)
       return setError(`Image size is too large (max->${Max_Size} MB).`);
     setFile(picked[0]);
+    setPreviewUrl(URL.createObjectURL(picked[0]));
   };
 
   return (
@@ -66,10 +70,11 @@ function App() {
           </div>
 
           <div className="middle" hidden={mode != "upload"}>
-            <div className="upload-container">
+            <label className="upload-container">
               {/* <img src={upload} alt="upload-img" className="upload-img" /> */}
               <input
                 id="file-input"
+                className="file-input"
                 type="file"
                 accept={fileType.join(",")}
                 onChange={(e) => {
@@ -77,7 +82,22 @@ function App() {
                   e.target.value = "";
                 }}
               />
-            </div>
+              {previewUrl ? (
+                <img src={previewUrl} alt="preview" />
+              ) : (
+                <span className="upload-text">
+                  <UploadIcon />
+                  {error ? (
+                    <strong>{error}</strong>
+                  ) : (
+                    <>
+                      <strong>Click to upload an image</strong>
+                      <small>Drag and Drop any image to Upload</small>
+                    </>
+                  )}
+                </span>
+              )}
+            </label>
           </div>
 
           <div className="btn-tab">

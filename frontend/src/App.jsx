@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import logo from "./assets/logo.svg";
 import pencil from "./assets/pencil-svgrepo-com.svg";
+import prediction from "./assets/indicator-svgrepo-com.svg";
 import UploadIcon from "./components/icons";
 import DrawCanvas, { canvasToBlob, clearCanvas } from "./components/DrawCanvas";
 
@@ -31,6 +32,17 @@ function App() {
       return setError(`Image size is too large (max->${Max_Size} MB).`);
     setFile(picked[0]);
     setPreviewUrl(URL.createObjectURL(picked[0]));
+  };
+
+  const handleClear = () => {
+    if (mode !== "draw") {
+      setFile(null);
+      return;
+    } else {
+      setHasInk(false);
+      clearCanvas(canvasRef.current);
+    }
+    // resetResult()
   };
 
   return (
@@ -130,7 +142,9 @@ function App() {
           </div>
 
           <div className="btn-tab">
-            <button className="btn clear-btn">✂️Clear</button>
+            <button className="btn clear-btn" onClick={handleClear}>
+              ✂️Clear
+            </button>
             <button className="btn random-btn">🔄️Random Sample</button>
           </div>
           {/* <div className="bottom">
@@ -143,11 +157,7 @@ function App() {
 
         <section className="right-section">
           <div className=" top right-top">
-            <img
-              src="assets/indicator-svgrepo-com.svg"
-              alt="pencil-img"
-              className="top-img"
-            />
+            <img src={prediction} alt="pencil-img" className="top-img" />
             <div className="top-content">
               <p>2.Prediction</p>
               <p>Model's Prediction and Scores</p>

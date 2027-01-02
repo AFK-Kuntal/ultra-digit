@@ -13,4 +13,17 @@ export async function prediction(blob) {
 
   const form = new FormData();
   form.append('file', blob, blob.name || 'digit.png');
+
+  let response;
+  try {
+    response = await fetch(`${API_BASE}/predict`, {
+      method: 'POST',
+      body: form,
+    });
+  } catch {
+    throw new Error("can't connect to the server");
+  }
+
+  const data = await response.json();
+  console.log(data);
 }

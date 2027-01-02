@@ -27,3 +27,4 @@ dist-ssr
 #python
 .venv/
 __pycache__/
+digit_classifier.keras
